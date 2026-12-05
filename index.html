@@ -448,6 +448,29 @@
       margin-bottom: 0;
     }
 
+    .info-with-image {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .info-with-image .info-text {
+      flex: 1;
+    }
+
+    .info-image {
+      flex: 0 0 220px;
+      margin: 0;
+    }
+
+    .info-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 149, 106, 0.2);
+    }
+
     .info-overview {
       max-width: 860px;
       margin: 0 auto 1.5rem;
@@ -662,6 +685,16 @@
         padding: 1.4rem;
       }
 
+      .info-with-image {
+        flex-direction: column;
+      }
+
+      .info-image {
+        flex-basis: auto;
+        width: 100%;
+        max-width: 320px;
+      }
+
       .activities-grid,
       .wedding-expectations {
         grid-template-columns: 1fr;
@@ -834,7 +867,7 @@
         <p class="faq-answer">Public transport options are limited so we will be providing two coaches from Krakow
           airport to accommodation in Jabłonka on Friday 23rd July (one leaving at 2pm and one leaving at 9pm). Please
           let us know in your RSVP if you intend to take one of these coaches. Similarly we'll provide a return coach at
-          3pm on Sunday 25th July back to Krakow airport. If you don't fancy the specified coach slots, then your best
+          5pm on Sunday 25th July back to Krakow airport. If you don't fancy the specified coach slots, then your best
           option is to rent a car from Krakow airport and do the very straightforward hour drive yourself. </p>
       </div>
       <div class="faq-item">
@@ -881,10 +914,17 @@
     </div>
     <div class="info-content">
       <h3>Option 2: <a href="https://www.miejscechyzne.pl/noclegi">Miejsce Chyżne</a></h3>
+      <div class="info-with-image">
+      <div class="info-text">
       <p>Located on the same site as the wedding reception with space to accommodate remaining guests. A mixture of hotel
         style rooms and small apartments, with breakfast included at the hotel. Check-out by 11am with breakfast included everyday. <a
           href="https://www.google.com/maps/search/?api=1&amp;query=Miejsce+Chyzne%2C+Chyzne+297%2C+34-481+Chyzne%2C+Poland"
           target="_blank" rel="noopener noreferrer">Google Maps</a>.</p>
+      </div>
+      <figure class="info-image">
+        <img src="chyzne.jpeg" alt="Accommodation at Miejsce Chyżne" loading="lazy" />
+      </figure>
+      </div>
     </div>
   </section>
 
@@ -1017,7 +1057,7 @@
     <div class="rsvp-box">
       <p>Kindly let us know if you can join us by 1st May 2027. We hope to see you in Poland!</p>
       <!-- Replace this placeholder with the published Google Forms URL. -->
-      <a class="btn-rsvp" href="https://forms.gle/REPLACE_WITH_YOUR_FORM_LINK" target="_blank"
+      <a class="btn-rsvp" href="https://docs.google.com/forms/d/e/1FAIpQLSfDDtGdTTMfaIBjsEHh-fh3DxWRSwwO3OfR_NOkhHtks08A_w/viewform?usp=publish-editor" target="_blank"
         rel="noopener noreferrer">Complete RSVP Form</a>
     </div>
   </section>
