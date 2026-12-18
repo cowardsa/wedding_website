@@ -551,6 +551,112 @@
       text-transform: uppercase;
     }
 
+    /* ── FLIP CARDS (Things to Do) ── */
+    .activity-card.flip-card {
+      padding: 0;
+      background: none;
+      border: none;
+      perspective: 1200px;
+      cursor: pointer;
+      min-height: 260px;
+    }
+
+    .activity-card.flip-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .flip-inner {
+      display: grid;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    @media (hover: hover) {
+      .flip-card:hover .flip-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    .flip-card:focus-visible .flip-inner,
+    .flip-card:has(a:focus-visible) .flip-inner,
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 149, 106, 0.2);
+    }
+
+    .flip-front {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background: var(--card-img) var(--card-pos, center) / cover no-repeat;
+    }
+
+    .flip-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30, 40, 30, 0.75) 0%, rgba(30, 40, 30, 0.1) 55%, transparent 100%);
+    }
+
+    .flip-front > * {
+      position: relative;
+    }
+
+    .activity-card .flip-front h3 {
+      color: #fff;
+      margin-bottom: 0;
+    }
+
+    .flip-front .activity-type {
+      color: #f3d2b3;
+    }
+
+    .flip-hint {
+      margin-top: 0.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .flip-hint .hint-touch {
+      display: none;
+    }
+
+    @media (hover: none) {
+      .flip-hint .hint-hover {
+        display: none;
+      }
+
+      .flip-hint .hint-touch {
+        display: inline;
+      }
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      padding: 1.8rem 1.5rem;
+      background: var(--warm-white);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flip-inner {
+        transition: none;
+      }
+    }
+
     .activity-card h3,
     .wedding-expectation h3 {
       font-family: 'Cormorant Garamond', serif;
@@ -936,44 +1042,104 @@
       a few ideas ranging from a relaxed afternoon to a full day in the mountains.</p>
 
     <div class="activities-grid">
-      <article class="activity-card">
-        <span class="activity-type">City break</span>
-        <h3>Kraków</h3>
-        <p>We got engaged in Kraków, and would highly recommend the Czartoryski Museum and wandering the Old Town. Two to three days would be plenty.
-           <a href="https://visitkrakow.com/" target="_blank" rel="noopener noreferrer">Plan a visit</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Kraków – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="Us in front of the Cloth Hall in Kraków's Main Market Square"
+            style="--card-img: url('krakow_card.jpg'); --card-pos: center 40%;">
+            <span class="activity-type">City break</span>
+            <h3>Kraków</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">City break</span>
+            <h3>Kraków</h3>
+            <p>We got engaged in Kraków, and would highly recommend the Czartoryski Museum and wandering the Old Town. Two to three days would be plenty.
+              <a href="https://visitkrakow.com/" target="_blank" rel="noopener noreferrer">Plan a visit</a>.</p>
+          </div>
+        </div>
       </article>
-      <article class="activity-card">
-        <span class="activity-type">Underground adventure</span>
-        <h3>Wieliczka Salt Mine</h3>
-        <p>A backup wedding venue option (if we were minted) but definitely worth a day trip from Kraków. <a href="https://www.wieliczka-saltmine.com/"
-            target="_blank" rel="noopener noreferrer">Visitor information</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Wieliczka Salt Mine – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="St Kinga's Chapel, carved from salt, in the Wieliczka Salt Mine"
+            style="--card-img: url('wieliczka_card.jpg'); --card-pos: center;">
+            <span class="activity-type">Underground adventure</span>
+            <h3>Wieliczka Salt Mine</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">Underground adventure</span>
+            <h3>Wieliczka Salt Mine</h3>
+            <p>A backup wedding venue option (if we were minted) but definitely worth a day trip from Kraków. <a href="https://www.wieliczka-saltmine.com/"
+                target="_blank" rel="noopener noreferrer">Visitor information</a>.</p>
+          </div>
+        </div>
       </article>
-      <article class="activity-card">
-        <span class="activity-type">Mountain town</span>
-        <h3>Zakopane &amp; the Tatras</h3>
-        <p>A popular mountain destination - great views, traditional food and lots of hikes. <a href="https://tpn.gov.pl/tatra-national-park" target="_blank"
-            rel="noopener noreferrer">Check park information</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Zakopane & the Tatras – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="Us by a mountain lake below snowy peaks in the Tatras"
+            style="--card-img: url('tatras_card.jpg'); --card-pos: 55% center;">
+            <span class="activity-type">Mountain town</span>
+            <h3>Zakopane &amp; the Tatras</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">Mountain town</span>
+            <h3>Zakopane &amp; the Tatras</h3>
+            <p>A popular mountain destination - great views, traditional food and lots of hikes. <a href="https://tpn.gov.pl/tatra-national-park" target="_blank"
+                rel="noopener noreferrer">Check park information</a>.</p>
+          </div>
+        </div>
       </article>
-      <article class="activity-card">
-        <span class="activity-type">Full-day hike</span>
-        <h3>Babia Góra</h3>
-        <p>About a 20-min drive from Jabłonka. It is a reasonable hike (2 hours up) so you need to:
-          take suitable footwear, layers, water and check weather conditions before setting out. <a
-            href="https://bgpn.gov.pl/" target="_blank" rel="noopener noreferrer">National park updates</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Babia Góra – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="Snow-capped Babia Góra rising behind a village church"
+            style="--card-img: url('babia_gora_card.jpg'); --card-pos: 25% center;">
+            <span class="activity-type">Full-day hike</span>
+            <h3>Babia Góra</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">Full-day hike</span>
+            <h3>Babia Góra</h3>
+            <p>About a 20-min drive from Jabłonka. It is a reasonable hike (2 hours up) so you need to:
+              take suitable footwear, layers, water and check weather conditions before setting out. <a
+                href="https://bgpn.gov.pl/" target="_blank" rel="noopener noreferrer">National park updates</a>.</p>
+          </div>
+        </div>
       </article>
-      <article class="activity-card">
-        <span class="activity-type">Relax</span>
-        <h3>Chochołów Thermal Baths</h3>
-        <p>Recover from the celebrations in warm indoor and outdoor thermal pools with views towards the mountains.
-          There are family, spa and sauna areas. <a href="https://www.chocholowskietermy.pl/en/" target="_blank"
-            rel="noopener noreferrer">See the thermal baths</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Chochołów Thermal Baths – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="Traditional wooden houses in the village of Chochołów"
+            style="--card-img: url('chocholow_card.jpg'); --card-pos: center;">
+            <span class="activity-type">Relax</span>
+            <h3>Chochołów Thermal Baths</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">Relax</span>
+            <h3>Chochołów Thermal Baths</h3>
+            <p>Recover from the celebrations in warm indoor and outdoor thermal pools with views towards the mountains.
+              There are family, spa and sauna areas. <a href="https://www.chocholowskietermy.pl/en/" target="_blank"
+                rel="noopener noreferrer">See the thermal baths</a>.</p>
+          </div>
+        </div>
       </article>
-      <article class="activity-card">
-        <span class="activity-type">Scenic day trip</span>
-        <h3>Niedzica &amp; Lake Czorsztyn</h3>
-        <p>Visit storybook Niedzica Castle on the lake, enjoy the mountain scenery and combine it with a walk or drive
-          through the Pieniny region. <a href="https://www.zamekniedzica.pl/?sLanguage=en" target="_blank"
-            rel="noopener noreferrer">Castle information</a>.</p>
+      <article class="activity-card flip-card" tabindex="0" aria-label="Niedzica & Lake Czorsztyn – hover or tap for details">
+        <div class="flip-inner">
+          <div class="flip-face flip-front" role="img" aria-label="Niedzica Castle above Lake Czorsztyn"
+            style="--card-img: url('niedzica_card.jpg'); --card-pos: center 30%;">
+            <span class="activity-type">Scenic day trip</span>
+            <h3>Niedzica &amp; Lake Czorsztyn</h3>
+            <span class="flip-hint"><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> to read more</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="activity-type">Scenic day trip</span>
+            <h3>Niedzica &amp; Lake Czorsztyn</h3>
+            <p>Visit storybook Niedzica Castle on the lake, enjoy the mountain scenery and combine it with a walk or drive
+              through the Pieniny region. <a href="https://www.zamekniedzica.pl/?sLanguage=en" target="_blank"
+                rel="noopener noreferrer">Castle information</a>.</p>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -1068,6 +1234,16 @@
     <p>24 - 07 - 2027 &nbsp;|&nbsp; Jabłonka, Poland</p>
   </footer>
 
+  <script>
+    // Tap to flip on touch devices (no hover)
+    document.querySelectorAll('.flip-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        if (window.matchMedia('(hover: hover)').matches) return;
+        card.classList.toggle('is-flipped');
+      });
+    });
+  </script>
 </body>
 
 </html>
